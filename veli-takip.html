@@ -43,7 +43,6 @@
     z-index: 1;
   }
 
-  /* ==================== VELİ GİRİŞ KARTI ==================== */
   #parent-gate {
     position: fixed;
     inset: 0;
@@ -114,7 +113,6 @@
     color: var(--text);
   }
 
-  /* ==================== ÜST & ALT VELİ KOKPİT KARTLARI ==================== */
   #top-bar {
     position: fixed;
     top: max(0.75rem, env(safe-area-inset-top));
@@ -216,7 +214,6 @@
 </head>
 <body>
 
-<!-- ==================== VELİ GİRİŞ / DURAK SEÇİM KARTI ==================== -->
 <div id="parent-gate">
   <div class="gate-card">
     <div>
@@ -265,10 +262,8 @@
   </div>
 </div>
 
-<!-- ==================== HARİTA ==================== -->
 <div id="map"></div>
 
-<!-- ==================== ÜST DURUM ==================== -->
 <div id="top-bar">
   <div class="pill" id="pill-plate" style="cursor:pointer;" title="Plaka / Durak Değiştir">
     <span id="ui-plate">--</span>
@@ -280,13 +275,11 @@
   </div>
 </div>
 
-<!-- ==================== YAKLAŞMA UYARISI ==================== -->
 <div id="approaching-banner">
   <strong style="font-size:0.95rem;">Servis Durağınıza Yaklaşıyor</strong>
   <p id="approaching-desc" style="font-size:0.8rem;opacity:0.95;margin-top:0.2rem;">Çocuğunuzu hazırlayabilirsiniz.</p>
 </div>
 
-<!-- ==================== ALT MESAFE & VARIŞ KARTI ==================== -->
 <div id="bottom-eta-card">
   <div style="display:flex;justify-content:space-between;align-items:center;">
     <div>
@@ -469,7 +462,6 @@
     if (stopObj.parentPin && String(stopObj.parentPin).trim()) {
       return String(stopObj.parentPin).trim();
     }
-    // Öğrenciye özel kod tanımlanmamışsa son 4 hanesinden deterministik varsayılan PIN üret
     const digits = String(stopObj.id || '').replace(/\D/g, '');
     return digits.length >= 4 ? digits.slice(-4) : '1234';
   }
@@ -533,7 +525,6 @@
 
   async function pollBusLocation(centerOnce) {
     if (!trackingStarted || !selectedPlate) return;
-    // Öğrenci ruttan silindiyse canlı takibi durdur ve giriş ekranına döndür
     const currStop = getSelectedStopObj();
     if (!currStop) {
       trackingStarted = false;
@@ -549,7 +540,7 @@
     const txt = document.getElementById('ui-status-txt');
 
     try {
-      const res = await fetch(`${LOCS_URL}/${safeKey}.json?t=${Date.now()}`);
+      const res = await fetch(`${LOCS_URL}/${safeKey}.json`);
       if (!res.ok) return;
       const loc = await res.json();
 
