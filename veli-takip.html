@@ -94,16 +94,16 @@
   .btn {
     border: none;
     border-radius: 12px;
-    padding: 0.55rem 0.9rem;
-    font-size: 0.86rem;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.84rem;
     font-weight: 700;
     color: #fff;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
-    min-height: 44px;
+    gap: 0.35rem;
+    min-height: 38px;
   }
   .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); }
   .btn-ghost {
@@ -218,7 +218,7 @@
     <div>
       <span style="font-size:0.7rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;">SERVİS FİLO VELİ EKRANI</span>
       <h1 style="font-size:1.2rem;font-weight:800;margin-top:0.2rem;">Servisimi Canlı Takip Et</h1>
-      <p id="gate-sub" style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem;">Araç, rut, öğrenci ve PIN kodunu girerek canlı haritayı açın.</p>
+      <p style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem;">Araç, rut, öğrenci ve PIN kodunu girerek canlı haritayı açın.</p>
     </div>
 
     <div>
@@ -238,7 +238,7 @@
 
     <div>
       <label class="field-label">Öğrenci Erişim Kodu (PIN)</label>
-      <input type="text" id="inp-parent-pin" class="ctrl" maxlength="8" placeholder="Örn: 4821 veya 1234">
+      <input type="text" id="inp-parent-pin" class="ctrl" maxlength="8" placeholder="Örn: 7774 veya 1234">
       <div id="gate-err" style="display:none;color:#fca5a5;font-size:0.78rem;font-weight:700;margin-top:0.35rem;"></div>
     </div>
 
@@ -255,7 +255,7 @@
       </select>
     </div>
 
-    <button type="button" class="btn btn-emerald" id="btn-start-parent">
+    <button type="button" class="btn btn-emerald" id="btn-start-parent" style="min-height:44px;font-size:0.9rem;">
       Canlı Haritayı Aç
     </button>
   </div>
@@ -280,14 +280,19 @@
 </div>
 
 <div id="bottom-eta-card">
-  <div style="display:flex;justify-content:space-between;align-items:center;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
     <div>
       <div style="font-size:0.68rem;font-weight:800;color:var(--accent);text-transform:uppercase;">SEÇİLİ ÖĞRENCİ / DURAK</div>
       <div id="ui-stop-name" style="font-size:1.02rem;font-weight:800;">--</div>
     </div>
-    <button type="button" class="btn btn-ghost" id="btn-center-bus" style="min-height:34px;padding:0.25rem 0.7rem;font-size:0.75rem;">
-      Aracı Ortala
-    </button>
+    <div style="display:flex;gap:0.35rem;">
+      <button type="button" class="btn btn-ghost" id="btn-fit-both" style="min-height:34px;padding:0.25rem 0.65rem;font-size:0.74rem;">
+        İkisini Göster
+      </button>
+      <button type="button" class="btn btn-ghost" id="btn-center-bus" style="min-height:34px;padding:0.25rem 0.65rem;font-size:0.74rem;">
+        Aracı Ortala
+      </button>
+    </div>
   </div>
 
   <div class="eta-grid">
@@ -311,7 +316,7 @@
 (function() {
   const FIREBASE_BASE = "https://servis-rut-organizasyon-default-rtdb.firebaseio.com";
   const DATA_URL      = `${FIREBASE_BASE}/servis_data.json`;
-  const LOCS_URL      = `${FIREBASE_BASE}/servis_locations.json`;
+  const ALL_LOCS_URL  = `${FIREBASE_BASE}/servis_locations.json`;
   const VECTOR_STYLE  = "https://tiles.openfreemap.org/styles/liberty";
 
   const FALLBACK_DATA = {
@@ -322,7 +327,7 @@
         name: "ANAOKUL ÇIKIŞ",
         region: "TAŞYAKA-DELİKLİTAŞ",
         stops: [
-          { id: "st_nehir_1234", name: "Nehir", parentPin: "1234", lat: 36.6213, lng: 29.1164 }
+          { id: "st_nehir_7774", name: "Nehir", parentPin: "7774", lat: 36.6213, lng: 29.1164 }
         ]
       }
     ]
@@ -372,30 +377,21 @@
     }
   }
 
-  function initMap(lng, lat) {
-    if (mlMap) return;
-    mlMap = new maplibregl.Map({
-      container: 'map',
-      style: VECTOR_STYLE,
-      center: [lng || 29.1164, lat || 36.6213],
-      zoom: 15.8,
-      pitch: 45,
-      antialias: true
-    });
-    mlMap.on('style.load', () => { mlReady = true; updateMapPins(); });
-  }
-
   function getSelectedStopObj() {
     const rut = (fleetData.ruts || []).find(r => r.id === selectedRutId);
     if (!rut || !Array.isArray(rut.stops)) return null;
-    return rut.stops.find(s => s.id === selectedStopId) || null;
+    const found = rut.stops.find(s => s.id === selectedStopId) || null;
+    if (!found && selectedStopId === "default_stop") {
+      return { id: "default_stop", name: "Durak", parentPin: "1234", lat: 36.6213, lng: 29.1164 };
+    }
+    return found;
   }
 
   function updateMapPins() {
     if (!mlMap || !mlReady) return;
     const stop = getSelectedStopObj();
 
-    if (stop && stop.lat && stop.lng) {
+    if (stop && typeof stop.lat === 'number' && typeof stop.lng === 'number') {
       if (!stopMarker) {
         const el = document.createElement('div');
         el.className = 'home-pin';
@@ -406,7 +402,7 @@
       }
     }
 
-    if (busPos && busPos.lat && busPos.lng) {
+    if (busPos && typeof busPos.lat === 'number' && typeof busPos.lng === 'number') {
       if (!busMarker) {
         const el = document.createElement('div');
         el.className = 'bus-pin';
@@ -418,6 +414,44 @@
         if (el) el.textContent = `${selectedPlate} • ${busSpeed} km/sa`;
       }
     }
+  }
+
+  function fitBothOnMap() {
+    if (!mlMap) return;
+    const stop = getSelectedStopObj();
+    const bounds = new maplibregl.LngLatBounds();
+    let count = 0;
+
+    if (busPos && typeof busPos.lng === 'number' && typeof busPos.lat === 'number') {
+      bounds.extend([busPos.lng, busPos.lat]);
+      count++;
+    }
+    if (stop && typeof stop.lng === 'number' && typeof stop.lat === 'number') {
+      bounds.extend([stop.lng, stop.lat]);
+      count++;
+    }
+
+    if (count >= 2) {
+      mlMap.fitBounds(bounds, { padding: { top: 90, bottom: 190, left: 60, right: 60 }, maxZoom: 17 });
+    } else if (busPos) {
+      mlMap.easeTo({ center: [busPos.lng, busPos.lat], zoom: 16.5, duration: 400 });
+    } else if (stop) {
+      mlMap.easeTo({ center: [stop.lng, stop.lat], zoom: 16.2, duration: 400 });
+    }
+  }
+
+  function initMap(lng, lat) {
+    if (mlMap) return;
+    mlMap = new maplibregl.Map({
+      container: 'map',
+      style: VECTOR_STYLE,
+      center: [lng || 29.1164, lat || 36.6213],
+      zoom: 15.8,
+      pitch: 45,
+      antialias: true
+    });
+    mlMap.on('load', () => { mlReady = true; updateMapPins(); });
+    mlMap.on('style.load', () => { mlReady = true; updateMapPins(); });
   }
 
   function populatePlateSelect() {
@@ -526,11 +560,7 @@
       }
     } catch (e) {}
 
-    let stop = getSelectedStopObj();
-    if (!stop && selectedStopId === "default_stop") {
-      stop = { id: "default_stop", name: "Durak", parentPin: "1234", lat: 36.6213, lng: 29.1164 };
-    }
-
+    const stop = getSelectedStopObj();
     if (!stop) {
       errEl.textContent = 'Seçili durak kaydı bulunamadı. Lütfen durak ve PIN kodunu kontrol edin.';
       errEl.style.display = 'block';
@@ -566,29 +596,45 @@
     document.getElementById('parent-gate').style.display = 'flex';
   });
 
+  document.getElementById('btn-fit-both').addEventListener('click', fitBothOnMap);
+
   document.getElementById('btn-center-bus').addEventListener('click', () => {
     if (mlMap && busPos) {
       mlMap.easeTo({ center: [busPos.lng, busPos.lat], zoom: 16.5, duration: 400 });
     }
   });
 
+  function findVehicleLocationRecord(allLocs, plateStr) {
+    if (!allLocs || typeof allLocs !== 'object') return null;
+    const normalized = String(plateStr || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '_');
+    if (allLocs[normalized]) return allLocs[normalized];
+    if (allLocs[plateStr]) return allLocs[plateStr];
+
+    for (const [k, val] of Object.entries(allLocs)) {
+      if (!val || typeof val !== 'object') continue;
+      const kNorm = String(k).trim().toUpperCase().replace(/[^A-Z0-9]/g, '_');
+      const pNorm = String(val.plate || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '_');
+      if (kNorm === normalized || pNorm === normalized) return val;
+    }
+    return null;
+  }
+
   async function pollBusLocation(centerOnce) {
     if (!trackingStarted || !selectedPlate) return;
-    const safeKey = selectedPlate.trim().toUpperCase().replace(/[^A-Z0-9]/g, '_');
     const dot = document.getElementById('ui-status-dot');
     const txt = document.getElementById('ui-status-txt');
 
     try {
-      const url = `${LOCS_URL}/${encodeURIComponent(safeKey)}.json`;
-      const res = await fetch(url);
+      const res = await fetch(ALL_LOCS_URL);
       if (!res.ok) {
         dot.style.background = '#f59e0b';
         txt.textContent = 'Araç Sinyali Bekleniyor';
         return;
       }
-      const loc = await res.json();
+      const allLocs = await res.json();
+      const loc = findVehicleLocationRecord(allLocs, selectedPlate);
 
-      if (!loc || !loc.lat || !loc.lng) {
+      if (!loc || typeof loc.lat !== 'number' || typeof loc.lng !== 'number') {
         dot.style.background = '#f59e0b';
         txt.textContent = 'Araç Konumu Bekleniyor';
         return;
@@ -606,15 +652,11 @@
       updateMapPins();
 
       if (centerOnce && mlMap) {
-        mlMap.jumpTo({ center: [busPos.lng, busPos.lat], zoom: 16.2 });
+        fitBothOnMap();
       }
 
-      let stop = getSelectedStopObj();
-      if (!stop && selectedStopId === "default_stop") {
-        stop = { id: "default_stop", name: "Durak", lat: 36.6213, lng: 29.1164 };
-      }
-
-      if (stop && stop.lat && stop.lng) {
+      const stop = getSelectedStopObj();
+      if (stop && typeof stop.lat === 'number' && typeof stop.lng === 'number') {
         const distM = Math.round(calcDist(busPos.lat, busPos.lng, stop.lat, stop.lng));
         document.getElementById('ui-eta-dist').textContent = distM >= 1000
           ? `${(distM / 1000).toFixed(1)} km`
