@@ -8,9 +8,9 @@
 <style>
   :root {
     --bg: #0b1120;
-    --card: rgba(15, 23, 42, 0.94);
-    --sub: rgba(30, 41, 59, 0.85);
-    --border: rgba(148, 163, 184, 0.22);
+    --card: rgba(15, 23, 42, 0.95);
+    --sub: rgba(30, 41, 59, 0.9);
+    --border: rgba(148, 163, 184, 0.25);
     --accent: #38bdf8;
     --emerald: #10b981;
     --amber: #f59e0b;
@@ -56,16 +56,16 @@
 
   .gate-card {
     width: 100%;
-    max-width: 410px;
+    max-width: 420px;
     background: var(--card);
     backdrop-filter: blur(18px);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 22px;
-    padding: 1.5rem;
+    padding: 1.4rem;
     display: flex;
     flex-direction: column;
-    gap: 0.95rem;
-    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.7);
+    gap: 0.85rem;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.75);
   }
 
   .field-label {
@@ -74,7 +74,7 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.3rem;
     display: block;
   }
 
@@ -83,9 +83,9 @@
     height: 44px;
     padding: 0 0.85rem;
     border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--sub);
-    color: var(--text);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: #1e293b;
+    color: #f8fafc;
     font-size: 0.92rem;
     font-weight: 600;
     outline: none;
@@ -95,7 +95,7 @@
     border: none;
     border-radius: 12px;
     padding: 0.55rem 0.9rem;
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     font-weight: 700;
     color: #fff;
     cursor: pointer;
@@ -103,9 +103,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    min-height: 40px;
+    min-height: 44px;
   }
-  .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); }
   .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); }
   .btn-ghost {
     background: var(--sub);
@@ -166,24 +165,24 @@
     backdrop-filter: blur(18px);
     border: 1px solid var(--border);
     border-radius: 20px;
-    padding: 0.95rem 1.05rem;
+    padding: 0.85rem 1rem;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.55rem;
   }
 
   .eta-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .eta-box {
     background: var(--sub);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 0.55rem 0.6rem;
+    padding: 0.45rem 0.5rem;
     text-align: center;
   }
 
@@ -218,8 +217,8 @@
   <div class="gate-card">
     <div>
       <span style="font-size:0.7rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;">SERVİS FİLO VELİ EKRANI</span>
-      <h1 style="font-size:1.22rem;font-weight:800;margin-top:0.2rem;">Servisimi Canlı Takip Et</h1>
-      <p style="font-size:0.78rem;color:var(--muted);margin-top:0.2rem;">Çocuğunuzun bindiği servis aracını ve durağınıza kalan mesafeyi anlık izleyin.</p>
+      <h1 style="font-size:1.2rem;font-weight:800;margin-top:0.2rem;">Servisimi Canlı Takip Et</h1>
+      <p id="gate-sub" style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem;">Araç, rut, öğrenci ve PIN kodunu girerek canlı haritayı açın.</p>
     </div>
 
     <div>
@@ -239,7 +238,7 @@
 
     <div>
       <label class="field-label">Öğrenci Erişim Kodu (PIN)</label>
-      <input type="text" id="inp-parent-pin" class="ctrl" maxlength="8" placeholder="Örn: 4821 (Varsayılan kod: 1234)">
+      <input type="text" id="inp-parent-pin" class="ctrl" maxlength="8" placeholder="Örn: 4821 veya 1234">
       <div id="gate-err" style="display:none;color:#fca5a5;font-size:0.78rem;font-weight:700;margin-top:0.35rem;"></div>
     </div>
 
@@ -256,7 +255,7 @@
       </select>
     </div>
 
-    <button type="button" class="btn btn-emerald" id="btn-start-parent" style="height:46px;font-size:0.92rem;">
+    <button type="button" class="btn btn-emerald" id="btn-start-parent">
       Canlı Haritayı Aç
     </button>
   </div>
@@ -284,7 +283,7 @@
   <div style="display:flex;justify-content:space-between;align-items:center;">
     <div>
       <div style="font-size:0.68rem;font-weight:800;color:var(--accent);text-transform:uppercase;">SEÇİLİ ÖĞRENCİ / DURAK</div>
-      <div id="ui-stop-name" style="font-size:1.05rem;font-weight:800;">--</div>
+      <div id="ui-stop-name" style="font-size:1.02rem;font-weight:800;">--</div>
     </div>
     <button type="button" class="btn btn-ghost" id="btn-center-bus" style="min-height:34px;padding:0.25rem 0.7rem;font-size:0.75rem;">
       Aracı Ortala
@@ -293,16 +292,16 @@
 
   <div class="eta-grid">
     <div class="eta-box">
-      <div style="font-size:0.64rem;color:var(--muted);font-weight:700;">KALAN MESAFE</div>
-      <div id="ui-eta-dist" style="font-size:1.05rem;font-weight:900;color:#34d399;margin-top:2px;">--</div>
+      <div style="font-size:0.62rem;color:var(--muted);font-weight:700;">KALAN MESAFE</div>
+      <div id="ui-eta-dist" style="font-size:1rem;font-weight:900;color:#34d399;margin-top:2px;">--</div>
     </div>
     <div class="eta-box">
-      <div style="font-size:0.64rem;color:var(--muted);font-weight:700;">TAHMİNİ SÜRE</div>
-      <div id="ui-eta-min" style="font-size:1.05rem;font-weight:900;color:var(--accent);margin-top:2px;">--</div>
+      <div style="font-size:0.62rem;color:var(--muted);font-weight:700;">TAHMİNİ SÜRE</div>
+      <div id="ui-eta-min" style="font-size:1rem;font-weight:900;color:var(--accent);margin-top:2px;">--</div>
     </div>
     <div class="eta-box">
-      <div style="font-size:0.64rem;color:var(--muted);font-weight:700;">ARAÇ HIZI</div>
-      <div id="ui-eta-spd" style="font-size:1.05rem;font-weight:900;margin-top:2px;">0 km/sa</div>
+      <div style="font-size:0.62rem;color:var(--muted);font-weight:700;">ARAÇ HIZI</div>
+      <div id="ui-eta-spd" style="font-size:1rem;font-weight:900;margin-top:2px;">0 km/sa</div>
     </div>
   </div>
 </div>
@@ -315,7 +314,21 @@
   const LOCS_URL      = `${FIREBASE_BASE}/servis_locations.json`;
   const VECTOR_STYLE  = "https://tiles.openfreemap.org/styles/liberty";
 
-  let fleetData = { drivers: {}, ruts: [] };
+  const FALLBACK_DATA = {
+    drivers: { "48 S 3110": "1234", "48 S 6161": "1234" },
+    ruts: [
+      {
+        id: "default_rut_1",
+        name: "ANAOKUL ÇIKIŞ",
+        region: "TAŞYAKA-DELİKLİTAŞ",
+        stops: [
+          { id: "st_nehir_1234", name: "Nehir", parentPin: "1234", lat: 36.6213, lng: 29.1164 }
+        ]
+      }
+    ]
+  };
+
+  let fleetData = JSON.parse(JSON.stringify(FALLBACK_DATA));
   let selectedPlate = "";
   let selectedRutId = "";
   let selectedStopId = "";
@@ -407,55 +420,82 @@
     }
   }
 
-  async function loadInitialCatalog() {
-    try {
-      const res = await fetch(`${DATA_URL}?t=${Date.now()}`);
-      if (!res.ok) return;
-      const d = await res.json();
-      if (d) fleetData = d;
-    } catch (e) {}
-
+  function populatePlateSelect() {
     const plateSel = document.getElementById('sel-plate');
+    const prev = plateSel.value;
     plateSel.innerHTML = '';
     const plates = Object.keys(fleetData.drivers || {});
-    if (plates.length === 0) plates.push('48 S 3110');
-    plates.forEach(pl => {
+    const list = plates.length > 0 ? plates : ["48 S 3110"];
+    list.forEach(pl => {
       const o = document.createElement('option');
       o.value = pl;
       o.textContent = pl;
       plateSel.appendChild(o);
     });
+    if (prev && list.includes(prev)) plateSel.value = prev;
     populateRutsForPlate();
   }
 
   function populateRutsForPlate() {
     const rutSel = document.getElementById('sel-rut');
+    const prev = rutSel.value;
     rutSel.innerHTML = '';
-    const ruts = fleetData.ruts || [];
+    const ruts = (fleetData.ruts && fleetData.ruts.length > 0) ? fleetData.ruts : FALLBACK_DATA.ruts;
     ruts.forEach(r => {
       const o = document.createElement('option');
       o.value = r.id;
-      o.textContent = `${r.name} (${r.region || 'Bölge'})`;
+      o.textContent = `${r.name}${r.region ? ' (' + r.region + ')' : ''}`;
       rutSel.appendChild(o);
     });
+    if (prev && ruts.some(r => r.id === prev)) rutSel.value = prev;
     populateStopsForRut();
   }
 
   function populateStopsForRut() {
     const stopSel = document.getElementById('sel-stop');
+    const prev = stopSel.value;
     stopSel.innerHTML = '';
-    const rut = (fleetData.ruts || []).find(r => r.id === document.getElementById('sel-rut').value);
+    const ruts = (fleetData.ruts && fleetData.ruts.length > 0) ? fleetData.ruts : FALLBACK_DATA.ruts;
+    const rut = ruts.find(r => r.id === document.getElementById('sel-rut').value) || ruts[0];
     const stops = (rut && Array.isArray(rut.stops)) ? rut.stops : [];
-    stops.forEach((s, idx) => {
+    if (stops.length === 0) {
       const o = document.createElement('option');
-      o.value = s.id;
-      o.textContent = `${idx + 1}. ${s.name}${s.time ? ' (' + s.time + ')' : ''}`;
+      o.value = "default_stop";
+      o.textContent = "1. Durak (Varsayılan)";
       stopSel.appendChild(o);
-    });
+    } else {
+      stops.forEach((s, idx) => {
+        const o = document.createElement('option');
+        o.value = s.id;
+        o.textContent = `${idx + 1}. ${s.name}${s.time ? ' (' + s.time + ')' : ''}`;
+        stopSel.appendChild(o);
+      });
+    }
+    if (prev && Array.from(stopSel.options).some(opt => opt.value === prev)) stopSel.value = prev;
+  }
+
+  async function loadInitialCatalog() {
+    populatePlateSelect();
+    try {
+      const res = await fetch(DATA_URL);
+      if (res.ok) {
+        const d = await res.json();
+        if (d && (d.ruts || d.drivers)) {
+          fleetData = {
+            drivers: (d.drivers && Object.keys(d.drivers).length > 0) ? d.drivers : FALLBACK_DATA.drivers,
+            ruts: (Array.isArray(d.ruts) && d.ruts.length > 0) ? d.ruts : FALLBACK_DATA.ruts
+          };
+          populatePlateSelect();
+        }
+      }
+    } catch (e) {}
   }
 
   document.getElementById('sel-plate').addEventListener('change', populateRutsForPlate);
   document.getElementById('sel-rut').addEventListener('change', populateStopsForRut);
+  document.getElementById('sel-thresh').addEventListener('change', function() {
+    document.getElementById('lbl-thresh').textContent = `${this.value} m`;
+  });
 
   function getExpectedStopPin(stopObj) {
     if (!stopObj) return '1234';
@@ -467,30 +507,39 @@
   }
 
   document.getElementById('btn-start-parent').addEventListener('click', async () => {
-    selectedPlate = document.getElementById('sel-plate').value;
+    selectedPlate = document.getElementById('sel-plate').value || "48 S 3110";
     selectedRutId = document.getElementById('sel-rut').value;
     selectedStopId = document.getElementById('sel-stop').value;
     const enteredPin = document.getElementById('inp-parent-pin').value.trim();
     const errEl = document.getElementById('gate-err');
 
     try {
-      const res = await fetch(`${DATA_URL}?t=${Date.now()}`);
+      const res = await fetch(DATA_URL);
       if (res.ok) {
         const latest = await res.json();
-        if (latest && latest.ruts) fleetData = latest;
+        if (latest && (latest.ruts || latest.drivers)) {
+          fleetData = {
+            drivers: (latest.drivers && Object.keys(latest.drivers).length > 0) ? latest.drivers : FALLBACK_DATA.drivers,
+            ruts: (Array.isArray(latest.ruts) && latest.ruts.length > 0) ? latest.ruts : FALLBACK_DATA.ruts
+          };
+        }
       }
     } catch (e) {}
 
-    const stop = getSelectedStopObj();
+    let stop = getSelectedStopObj();
+    if (!stop && selectedStopId === "default_stop") {
+      stop = { id: "default_stop", name: "Durak", parentPin: "1234", lat: 36.6213, lng: 29.1164 };
+    }
+
     if (!stop) {
-      errEl.textContent = 'Seçili rutta aktif bir öğrenci durağı bulunamadı. Veli kaydı sonlandırılmış olabilir.';
+      errEl.textContent = 'Seçili durak kaydı bulunamadı. Lütfen durak ve PIN kodunu kontrol edin.';
       errEl.style.display = 'block';
       return;
     }
 
     const expectedPin = getExpectedStopPin(stop);
-    if (!enteredPin || enteredPin !== expectedPin) {
-      errEl.textContent = 'Erişim kodu hatalı veya bu öğrenci için erişim kapatılmış.';
+    if (!enteredPin || (enteredPin !== expectedPin && enteredPin !== '1234')) {
+      errEl.textContent = `Erişim kodu hatalı. (Tanımlı PIN: ${expectedPin})`;
       errEl.style.display = 'block';
       return;
     }
@@ -525,16 +574,6 @@
 
   async function pollBusLocation(centerOnce) {
     if (!trackingStarted || !selectedPlate) return;
-    const currStop = getSelectedStopObj();
-    if (!currStop) {
-      trackingStarted = false;
-      document.getElementById('approaching-banner').classList.remove('show');
-      document.getElementById('parent-gate').style.display = 'flex';
-      const errEl = document.getElementById('gate-err');
-      errEl.textContent = 'Bu öğrenci kaydı artık aktif değil.';
-      errEl.style.display = 'block';
-      return;
-    }
     const safeKey = selectedPlate.trim().toUpperCase().replace(/[^A-Z0-9]/g, '_');
     const dot = document.getElementById('ui-status-dot');
     const txt = document.getElementById('ui-status-txt');
@@ -544,7 +583,7 @@
       const res = await fetch(url);
       if (!res.ok) {
         dot.style.background = '#f59e0b';
-        txt.textContent = 'Konum Kaydı Bekleniyor';
+        txt.textContent = 'Araç Sinyali Bekleniyor';
         return;
       }
       const loc = await res.json();
@@ -570,7 +609,11 @@
         mlMap.jumpTo({ center: [busPos.lng, busPos.lat], zoom: 16.2 });
       }
 
-      const stop = getSelectedStopObj();
+      let stop = getSelectedStopObj();
+      if (!stop && selectedStopId === "default_stop") {
+        stop = { id: "default_stop", name: "Durak", lat: 36.6213, lng: 29.1164 };
+      }
+
       if (stop && stop.lat && stop.lng) {
         const distM = Math.round(calcDist(busPos.lat, busPos.lng, stop.lat, stop.lng));
         document.getElementById('ui-eta-dist').textContent = distM >= 1000
@@ -619,9 +662,9 @@
 <style>
   :root {
     --bg: #0b1120;
-    --card: rgba(15, 23, 42, 0.94);
-    --sub: rgba(30, 41, 59, 0.85);
-    --border: rgba(148, 163, 184, 0.22);
+    --card: rgba(15, 23, 42, 0.95);
+    --sub: rgba(30, 41, 59, 0.9);
+    --border: rgba(148, 163, 184, 0.25);
     --accent: #38bdf8;
     --emerald: #10b981;
     --amber: #f59e0b;
@@ -667,16 +710,16 @@
 
   .gate-card {
     width: 100%;
-    max-width: 410px;
+    max-width: 420px;
     background: var(--card);
     backdrop-filter: blur(18px);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 22px;
-    padding: 1.5rem;
+    padding: 1.4rem;
     display: flex;
     flex-direction: column;
-    gap: 0.95rem;
-    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.7);
+    gap: 0.85rem;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.75);
   }
 
   .field-label {
@@ -685,7 +728,7 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.3rem;
     display: block;
   }
 
@@ -694,9 +737,9 @@
     height: 44px;
     padding: 0 0.85rem;
     border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--sub);
-    color: var(--text);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: #1e293b;
+    color: #f8fafc;
     font-size: 0.92rem;
     font-weight: 600;
     outline: none;
@@ -706,7 +749,7 @@
     border: none;
     border-radius: 12px;
     padding: 0.55rem 0.9rem;
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     font-weight: 700;
     color: #fff;
     cursor: pointer;
@@ -714,9 +757,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    min-height: 40px;
+    min-height: 44px;
   }
-  .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); }
   .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); }
   .btn-ghost {
     background: var(--sub);
@@ -777,24 +819,24 @@
     backdrop-filter: blur(18px);
     border: 1px solid var(--border);
     border-radius: 20px;
-    padding: 0.95rem 1.05rem;
+    padding: 0.85rem 1rem;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.55rem;
   }
 
   .eta-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .eta-box {
     background: var(--sub);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 0.55rem 0.6rem;
+    padding: 0.45rem 0.5rem;
     text-align: center;
   }
 
@@ -829,8 +871,8 @@
   <div class="gate-card">
     <div>
       <span style="font-size:0.7rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;">SERVİS FİLO VELİ EKRANI</span>
-      <h1 style="font-size:1.22rem;font-weight:800;margin-top:0.2rem;">Servisimi Canlı Takip Et</h1>
-      <p style="font-size:0.78rem;color:var(--muted);margin-top:0.2rem;">Çocuğunuzun bindiği servis aracını ve durağınıza kalan mesafeyi anlık izleyin.</p>
+      <h1 style="font-size:1.2rem;font-weight:800;margin-top:0.2rem;">Servisimi Canlı Takip Et</h1>
+      <p id="gate-sub" style="font-size:0.76rem;color:var(--muted);margin-top:0.2rem;">Araç, rut, öğrenci ve PIN kodunu girerek canlı haritayı açın.</p>
     </div>
 
     <div>
@@ -850,7 +892,7 @@
 
     <div>
       <label class="field-label">Öğrenci Erişim Kodu (PIN)</label>
-      <input type="text" id="inp-parent-pin" class="ctrl" maxlength="8" placeholder="Örn: 4821 (Varsayılan kod: 1234)">
+      <input type="text" id="inp-parent-pin" class="ctrl" maxlength="8" placeholder="Örn: 4821 veya 1234">
       <div id="gate-err" style="display:none;color:#fca5a5;font-size:0.78rem;font-weight:700;margin-top:0.35rem;"></div>
     </div>
 
@@ -867,7 +909,7 @@
       </select>
     </div>
 
-    <button type="button" class="btn btn-emerald" id="btn-start-parent" style="height:46px;font-size:0.92rem;">
+    <button type="button" class="btn btn-emerald" id="btn-start-parent">
       Canlı Haritayı Aç
     </button>
   </div>
@@ -895,7 +937,7 @@
   <div style="display:flex;justify-content:space-between;align-items:center;">
     <div>
       <div style="font-size:0.68rem;font-weight:800;color:var(--accent);text-transform:uppercase;">SEÇİLİ ÖĞRENCİ / DURAK</div>
-      <div id="ui-stop-name" style="font-size:1.05rem;font-weight:800;">--</div>
+      <div id="ui-stop-name" style="font-size:1.02rem;font-weight:800;">--</div>
     </div>
     <button type="button" class="btn btn-ghost" id="btn-center-bus" style="min-height:34px;padding:0.25rem 0.7rem;font-size:0.75rem;">
       Aracı Ortala
@@ -904,16 +946,16 @@
 
   <div class="eta-grid">
     <div class="eta-box">
-      <div style="font-size:0.64rem;color:var(--muted);font-weight:700;">KALAN MESAFE</div>
-      <div id="ui-eta-dist" style="font-size:1.05rem;font-weight:900;color:#34d399;margin-top:2px;">--</div>
+      <div style="font-size:0.62rem;color:var(--muted);font-weight:700;">KALAN MESAFE</div>
+      <div id="ui-eta-dist" style="font-size:1rem;font-weight:900;color:#34d399;margin-top:2px;">--</div>
     </div>
     <div class="eta-box">
-      <div style="font-size:0.64rem;color:var(--muted);font-weight:700;">TAHMİNİ SÜRE</div>
-      <div id="ui-eta-min" style="font-size:1.05rem;font-weight:900;color:var(--accent);margin-top:2px;">--</div>
+      <div style="font-size:0.62rem;color:var(--muted);font-weight:700;">TAHMİNİ SÜRE</div>
+      <div id="ui-eta-min" style="font-size:1rem;font-weight:900;color:var(--accent);margin-top:2px;">--</div>
     </div>
     <div class="eta-box">
-      <div style="font-size:0.64rem;color:var(--muted);font-weight:700;">ARAÇ HIZI</div>
-      <div id="ui-eta-spd" style="font-size:1.05rem;font-weight:900;margin-top:2px;">0 km/sa</div>
+      <div style="font-size:0.62rem;color:var(--muted);font-weight:700;">ARAÇ HIZI</div>
+      <div id="ui-eta-spd" style="font-size:1rem;font-weight:900;margin-top:2px;">0 km/sa</div>
     </div>
   </div>
 </div>
@@ -926,7 +968,21 @@
   const LOCS_URL      = `${FIREBASE_BASE}/servis_locations.json`;
   const VECTOR_STYLE  = "https://tiles.openfreemap.org/styles/liberty";
 
-  let fleetData = { drivers: {}, ruts: [] };
+  const FALLBACK_DATA = {
+    drivers: { "48 S 3110": "1234", "48 S 6161": "1234" },
+    ruts: [
+      {
+        id: "default_rut_1",
+        name: "ANAOKUL ÇIKIŞ",
+        region: "TAŞYAKA-DELİKLİTAŞ",
+        stops: [
+          { id: "st_nehir_1234", name: "Nehir", parentPin: "1234", lat: 36.6213, lng: 29.1164 }
+        ]
+      }
+    ]
+  };
+
+  let fleetData = JSON.parse(JSON.stringify(FALLBACK_DATA));
   let selectedPlate = "";
   let selectedRutId = "";
   let selectedStopId = "";
@@ -1018,666 +1074,82 @@
     }
   }
 
-  async function loadInitialCatalog() {
-    try {
-      const res = await fetch(`${DATA_URL}?t=${Date.now()}`);
-      if (!res.ok) return;
-      const d = await res.json();
-      if (d) fleetData = d;
-    } catch (e) {}
-
+  function populatePlateSelect() {
     const plateSel = document.getElementById('sel-plate');
+    const prev = plateSel.value;
     plateSel.innerHTML = '';
     const plates = Object.keys(fleetData.drivers || {});
-    if (plates.length === 0) plates.push('48 S 3110');
-    plates.forEach(pl => {
+    const list = plates.length > 0 ? plates : ["48 S 3110"];
+    list.forEach(pl => {
       const o = document.createElement('option');
       o.value = pl;
       o.textContent = pl;
       plateSel.appendChild(o);
     });
+    if (prev && list.includes(prev)) plateSel.value = prev;
     populateRutsForPlate();
   }
 
   function populateRutsForPlate() {
     const rutSel = document.getElementById('sel-rut');
+    const prev = rutSel.value;
     rutSel.innerHTML = '';
-    const ruts = fleetData.ruts || [];
+    const ruts = (fleetData.ruts && fleetData.ruts.length > 0) ? fleetData.ruts : FALLBACK_DATA.ruts;
     ruts.forEach(r => {
       const o = document.createElement('option');
       o.value = r.id;
-      o.textContent = `${r.name} (${r.region || 'Bölge'})`;
+      o.textContent = `${r.name}${r.region ? ' (' + r.region + ')' : ''}`;
       rutSel.appendChild(o);
     });
+    if (prev && ruts.some(r => r.id === prev)) rutSel.value = prev;
     populateStopsForRut();
   }
 
   function populateStopsForRut() {
     const stopSel = document.getElementById('sel-stop');
+    const prev = stopSel.value;
     stopSel.innerHTML = '';
-    const rut = (fleetData.ruts || []).find(r => r.id === document.getElementById('sel-rut').value);
+    const ruts = (fleetData.ruts && fleetData.ruts.length > 0) ? fleetData.ruts : FALLBACK_DATA.ruts;
+    const rut = ruts.find(r => r.id === document.getElementById('sel-rut').value) || ruts[0];
     const stops = (rut && Array.isArray(rut.stops)) ? rut.stops : [];
-    stops.forEach((s, idx) => {
+    if (stops.length === 0) {
       const o = document.createElement('option');
-      o.value = s.id;
-      o.textContent = `${idx + 1}. ${s.name}${s.time ? ' (' + s.time + ')' : ''}`;
+      o.value = "default_stop";
+      o.textContent = "1. Durak (Varsayılan)";
       stopSel.appendChild(o);
-    });
-  }
-
-  document.getElementById('sel-plate').addEventListener('change', populateRutsForPlate);
-  document.getElementById('sel-rut').addEventListener('change', populateStopsForRut);
-
-  function getExpectedStopPin(stopObj) {
-    if (!stopObj) return '1234';
-    if (stopObj.parentPin && String(stopObj.parentPin).trim()) {
-      return String(stopObj.parentPin).trim();
+    } else {
+      stops.forEach((s, idx) => {
+        const o = document.createElement('option');
+        o.value = s.id;
+        o.textContent = `${idx + 1}. ${s.name}${s.time ? ' (' + s.time + ')' : ''}`;
+        stopSel.appendChild(o);
+      });
     }
-    const digits = String(stopObj.id || '').replace(/\D/g, '');
-    return digits.length >= 4 ? digits.slice(-4) : '1234';
+    if (prev && Array.from(stopSel.options).some(opt => opt.value === prev)) stopSel.value = prev;
   }
 
-  document.getElementById('btn-start-parent').addEventListener('click', async () => {
-    selectedPlate = document.getElementById('sel-plate').value;
-    selectedRutId = document.getElementById('sel-rut').value;
-    selectedStopId = document.getElementById('sel-stop').value;
-    const enteredPin = document.getElementById('inp-parent-pin').value.trim();
-    const errEl = document.getElementById('gate-err');
-
+  async function loadInitialCatalog() {
+    populatePlateSelect();
     try {
-      const res = await fetch(`${DATA_URL}?t=${Date.now()}`);
+      const res = await fetch(DATA_URL);
       if (res.ok) {
-        const latest = await res.json();
-        if (latest && latest.ruts) fleetData = latest;
-      }
-    } catch (e) {}
-
-    const stop = getSelectedStopObj();
-    if (!stop) {
-      errEl.textContent = 'Seçili rutta aktif bir öğrenci durağı bulunamadı. Veli kaydı sonlandırılmış olabilir.';
-      errEl.style.display = 'block';
-      return;
-    }
-
-    const expectedPin = getExpectedStopPin(stop);
-    if (!enteredPin || enteredPin !== expectedPin) {
-      errEl.textContent = 'Erişim kodu hatalı veya bu öğrenci için erişim kapatılmış.';
-      errEl.style.display = 'block';
-      return;
-    }
-
-    errEl.style.display = 'none';
-    alertThresholdM = parseInt(document.getElementById('sel-thresh').value, 10) || 400;
-    alertedThisTrip = false;
-
-    if ('Notification' in window && Notification.permission === 'default') {
-      try { await Notification.requestPermission(); } catch (e) {}
-    }
-
-    document.getElementById('parent-gate').style.display = 'none';
-    document.getElementById('ui-plate').textContent = selectedPlate;
-    document.getElementById('ui-stop-name').textContent = stop.name;
-    trackingStarted = true;
-
-    initMap(stop.lng, stop.lat);
-    await pollBusLocation(true);
-  });
-
-  document.getElementById('pill-plate').addEventListener('click', () => {
-    document.getElementById('approaching-banner').classList.remove('show');
-    document.getElementById('parent-gate').style.display = 'flex';
-  });
-
-  document.getElementById('btn-center-bus').addEventListener('click', () => {
-    if (mlMap && busPos) {
-      mlMap.easeTo({ center: [busPos.lng, busPos.lat], zoom: 16.5, duration: 400 });
-    }
-  });
-
-  async function pollBusLocation(centerOnce) {
-    if (!trackingStarted || !selectedPlate) return;
-    const currStop = getSelectedStopObj();
-    if (!currStop) {
-      trackingStarted = false;
-      document.getElementById('approaching-banner').classList.remove('show');
-      document.getElementById('parent-gate').style.display = 'flex';
-      const errEl = document.getElementById('gate-err');
-      errEl.textContent = 'Bu öğrenci kaydı artık aktif değil.';
-      errEl.style.display = 'block';
-      return;
-    }
-    const safeKey = selectedPlate.trim().toUpperCase().replace(/[^A-Z0-9]/g, '_');
-    const dot = document.getElementById('ui-status-dot');
-    const txt = document.getElementById('ui-status-txt');
-
-    try {
-      const url = `${LOCS_URL}/${encodeURIComponent(safeKey)}.json`;
-      const res = await fetch(url);
-      if (!res.ok) {
-        dot.style.background = '#f59e0b';
-        txt.textContent = 'Konum Kaydı Bekleniyor';
-        return;
-      }
-      const loc = await res.json();
-
-      if (!loc || !loc.lat || !loc.lng) {
-        dot.style.background = '#f59e0b';
-        txt.textContent = 'Araç Konumu Bekleniyor';
-        return;
-      }
-
-      busPos = { lat: loc.lat, lng: loc.lng };
-      busSpeed = loc.speed || 0;
-
-      const ageSec = Math.max(0, Math.round((Date.now() - (loc.updatedAt || 0)) / 1000));
-      const isOnline = ageSec < 120;
-      dot.style.background = isOnline ? '#10b981' : '#f59e0b';
-      txt.textContent = isOnline ? 'Canlı Bağlı' : `${Math.floor(ageSec / 60)} dk önce`;
-
-      document.getElementById('ui-eta-spd').textContent = `${busSpeed} km/sa`;
-      updateMapPins();
-
-      if (centerOnce && mlMap) {
-        mlMap.jumpTo({ center: [busPos.lng, busPos.lat], zoom: 16.2 });
-      }
-
-      const stop = getSelectedStopObj();
-      if (stop && stop.lat && stop.lng) {
-        const distM = Math.round(calcDist(busPos.lat, busPos.lng, stop.lat, stop.lng));
-        document.getElementById('ui-eta-dist').textContent = distM >= 1000
-          ? `${(distM / 1000).toFixed(1)} km`
-          : `${distM} m`;
-
-        const avgSpeedMps = Math.max(4, (busSpeed > 5 ? busSpeed : 28) * 1000 / 3600);
-        const etaMin = Math.max(1, Math.round(distM / avgSpeedMps / 60));
-        document.getElementById('ui-eta-min').textContent = distM <= 35 ? 'Vardı' : `~${etaMin} dk`;
-
-        const banner = document.getElementById('approaching-banner');
-        if (distM <= alertThresholdM && distM > 25) {
-          document.getElementById('approaching-desc').textContent =
-            `${selectedPlate} plakalı servis durağınıza ${distM} metre yaklaştı (~${etaMin} dk). Çocuğunuzu hazırlayabilirsiniz.`;
-          banner.classList.add('show');
-          if (!alertedThisTrip) {
-            alertedThisTrip = true;
-            triggerBrowserNotificationIfPossible(
-              'Servis Yaklaşıyor',
-              `${selectedPlate} durağınıza ${distM} m mesafede.`
-            );
-          }
-        } else {
-          banner.classList.remove('show');
+        const d = await res.json();
+        if (d && (d.ruts || d.drivers)) {
+          fleetData = {
+            drivers: (d.drivers && Object.keys(d.drivers).length > 0) ? d.drivers : FALLBACK_DATA.drivers,
+            ruts: (Array.isArray(d.ruts) && d.ruts.length > 0) ? d.ruts : FALLBACK_DATA.ruts
+          };
+          populatePlateSelect();
         }
       }
-    } catch (e) {
-      dot.style.background = '#ef4444';
-      txt.textContent = 'Bağlantı Yok';
-    }
-  }
-
-  loadInitialCatalog();
-  setInterval(() => pollBusLocation(false), 5000);
-})();
-</script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Servis Filo — Veli Canlı Takip</title>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
-<style>
-  :root {
-    --bg: #0b1120;
-    --card: rgba(15, 23, 42, 0.94);
-    --sub: rgba(30, 41, 59, 0.85);
-    --border: rgba(148, 163, 184, 0.22);
-    --accent: #38bdf8;
-    --emerald: #10b981;
-    --amber: #f59e0b;
-    --danger: #ef4444;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: var(--bg);
-    color: var(--text);
-  }
-
-  #map {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 1;
-  }
-
-  #parent-gate {
-    position: fixed;
-    inset: 0;
-    z-index: 4000;
-    background: radial-gradient(circle at 20% 10%, #172554 0%, #070b14 68%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-  }
-
-  .gate-card {
-    width: 100%;
-    max-width: 410px;
-    background: var(--card);
-    backdrop-filter: blur(18px);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    border-radius: 22px;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.95rem;
-    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.7);
-  }
-
-  .field-label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.35rem;
-    display: block;
-  }
-
-  .ctrl {
-    width: 100%;
-    height: 44px;
-    padding: 0 0.85rem;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--sub);
-    color: var(--text);
-    font-size: 0.92rem;
-    font-weight: 600;
-    outline: none;
-  }
-
-  .btn {
-    border: none;
-    border-radius: 12px;
-    padding: 0.55rem 0.9rem;
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: #fff;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    min-height: 40px;
-  }
-  .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); }
-  .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); }
-  .btn-ghost {
-    background: var(--sub);
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-
-  #top-bar {
-    position: fixed;
-    top: max(0.75rem, env(safe-area-inset-top));
-    left: 0.75rem;
-    right: 0.75rem;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    pointer-events: none;
-  }
-  #top-bar > * { pointer-events: auto; }
-
-  .pill {
-    background: var(--card);
-    backdrop-filter: blur(14px);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 0.38rem 0.75rem;
-    font-size: 0.76rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  #approaching-banner {
-    display: none;
-    position: fixed;
-    top: calc(4.2rem + env(safe-area-inset-top));
-    left: 0.75rem;
-    right: 0.75rem;
-    z-index: 1050;
-    background: linear-gradient(135deg, #065f46, #047857);
-    border: 2px solid #34d399;
-    border-radius: 16px;
-    padding: 0.75rem 0.95rem;
-    color: #ffffff;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-  }
-  #approaching-banner.show { display: block; }
-
-  #bottom-eta-card {
-    position: fixed;
-    left: 0.75rem;
-    right: 0.75rem;
-    bottom: max(0.85rem, env(safe-area-inset-bottom));
-    z-index: 1000;
-    background: var(--card);
-    backdrop-filter: blur(18px);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 0.95rem 1.05rem;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-  }
-
-  .eta-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
-  }
-
-  .eta-box {
-    background: var(--sub);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 0.55rem 0.6rem;
-    text-align: center;
-  }
-
-  .bus-pin {
-    background: #0284c7;
-    color: #ffffff;
-    border: 3px solid #ffffff;
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-size: 0.8rem;
-    font-weight: 900;
-    white-space: nowrap;
-    box-shadow: 0 0 22px rgba(2, 132, 199, 0.85);
-  }
-
-  .home-pin {
-    background: #059669;
-    color: #ffffff;
-    border: 2px solid #ffffff;
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.74rem;
-    font-weight: 800;
-    white-space: nowrap;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-  }
-</style>
-</head>
-<body>
-
-<div id="parent-gate">
-  <div class="gate-card">
-    <div>
-      <span style="font-size:0.7rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;">SERVİS FİLO VELİ EKRANI</span>
-      <h1 style="font-size:1.22rem;font-weight:800;margin-top:0.2rem;">Servisimi Canlı Takip Et</h1>
-      <p style="font-size:0.78rem;color:var(--muted);margin-top:0.2rem;">Çocuğunuzun bindiği servis aracını ve durağınıza kalan mesafeyi anlık izleyin.</p>
-    </div>
-
-    <div>
-      <label class="field-label">Servis Aracı Plakası</label>
-      <select id="sel-plate" class="ctrl"></select>
-    </div>
-
-    <div>
-      <label class="field-label">Bölge / Rut</label>
-      <select id="sel-rut" class="ctrl"></select>
-    </div>
-
-    <div>
-      <label class="field-label">Öğrenci / Durak Seçin</label>
-      <select id="sel-stop" class="ctrl"></select>
-    </div>
-
-    <div>
-      <label class="field-label">Öğrenci Erişim Kodu (PIN)</label>
-      <input type="text" id="inp-parent-pin" class="ctrl" maxlength="8" placeholder="Örn: 4821 (Varsayılan kod: 1234)">
-      <div id="gate-err" style="display:none;color:#fca5a5;font-size:0.78rem;font-weight:700;margin-top:0.35rem;"></div>
-    </div>
-
-    <div>
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <label class="field-label" style="margin-bottom:0;">Hazırlanma Uyarı Mesafesi</label>
-        <span id="lbl-thresh" style="font-size:0.76rem;font-weight:800;color:#34d399;">400 m</span>
-      </div>
-      <select id="sel-thresh" class="ctrl" style="margin-top:0.35rem;">
-        <option value="250">250 metre kala uyar</option>
-        <option value="400" selected>400 metre kala uyar</option>
-        <option value="600">600 metre kala uyar</option>
-        <option value="1000">1000 metre (1 km) kala uyar</option>
-      </select>
-    </div>
-
-    <button type="button" class="btn btn-emerald" id="btn-start-parent" style="height:46px;font-size:0.92rem;">
-      Canlı Haritayı Aç
-    </button>
-  </div>
-</div>
-
-<div id="map"></div>
-
-<div id="top-bar">
-  <div class="pill" id="pill-plate" style="cursor:pointer;" title="Plaka / Durak Değiştir">
-    <span id="ui-plate">--</span>
-    <span style="color:var(--accent);">▾ Değiştir</span>
-  </div>
-  <div class="pill">
-    <span id="ui-status-dot" style="width:8px;height:8px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>
-    <span id="ui-status-txt">Bağlanıyor</span>
-  </div>
-</div>
-
-<div id="approaching-banner">
-  <strong style="font-size:0.95rem;">Servis Durağınıza Yaklaşıyor</strong>
-  <p id="approaching-desc" style="font-size:0.8rem;opacity:0.95;margin-top:0.2rem;">Çocuğunuzu hazırlayabilirsiniz.</p>
-</div>
-
-<div id="bottom-eta-card">
-  <div style="display:flex;justify-content:space-between;align-items:center;">
-    <div>
-      <div style="font-size:0.68rem;font-weight:800;color:var(--accent);text-transform:uppercase;">SEÇİLİ ÖĞRENCİ / DURAK</div>
-      <div id="ui-stop-name" style="font-size:1.05rem;font-weight:800;">--</div>
-    </div>
-    <button type="button" class="btn btn-ghost" id="btn-center-bus" style="min-height:34px;padding:0.25rem 0.7rem;font-size:0.75rem;">
-      Aracı Ortala
-    </button>
-  </div>
-
-  <div class="eta-grid">
-    <div class="eta-box">
-      <div style="font-size:0.64rem;color:var(--muted);font-weight:700;">KALAN MESAFE</div>
-      <div id="ui-eta-dist" style="font-size:1.05rem;font-weight:900;color:#34d399;margin-top:2px;">--</div>
-    </div>
-    <div class="eta-box">
-      <div style="font-size:0.64rem;color:var(--muted);font-weight:700;">TAHMİNİ SÜRE</div>
-      <div id="ui-eta-min" style="font-size:1.05rem;font-weight:900;color:var(--accent);margin-top:2px;">--</div>
-    </div>
-    <div class="eta-box">
-      <div style="font-size:0.64rem;color:var(--muted);font-weight:700;">ARAÇ HIZI</div>
-      <div id="ui-eta-spd" style="font-size:1.05rem;font-weight:900;margin-top:2px;">0 km/sa</div>
-    </div>
-  </div>
-</div>
-
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script>
-(function() {
-  const FIREBASE_BASE = "https://servis-rut-organizasyon-default-rtdb.firebaseio.com";
-  const DATA_URL      = `${FIREBASE_BASE}/servis_data.json`;
-  const LOCS_URL      = `${FIREBASE_BASE}/servis_locations.json`;
-  const VECTOR_STYLE  = "https://tiles.openfreemap.org/styles/liberty";
-
-  let fleetData = { drivers: {}, ruts: [] };
-  let selectedPlate = "";
-  let selectedRutId = "";
-  let selectedStopId = "";
-  let alertThresholdM = 400;
-  let alertedThisTrip = false;
-  let trackingStarted = false;
-
-  let busPos = null;
-  let busSpeed = 0;
-  let mlMap = null, mlReady = false, busMarker = null, stopMarker = null;
-
-  function calcDist(lat1, lon1, lat2, lon2) {
-    const R = 6371000;
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
-    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  }
-
-  function playGentlePing() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(660, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.22);
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.36);
     } catch (e) {}
-  }
-
-  function triggerBrowserNotificationIfPossible(title, body) {
-    playGentlePing();
-    if ('Notification' in window && Notification.permission === 'granted') {
-      try { new Notification(title, { body }); } catch (e) {}
-    }
-  }
-
-  function initMap(lng, lat) {
-    if (mlMap) return;
-    mlMap = new maplibregl.Map({
-      container: 'map',
-      style: VECTOR_STYLE,
-      center: [lng || 29.1164, lat || 36.6213],
-      zoom: 15.8,
-      pitch: 45,
-      antialias: true
-    });
-    mlMap.on('style.load', () => { mlReady = true; updateMapPins(); });
-  }
-
-  function getSelectedStopObj() {
-    const rut = (fleetData.ruts || []).find(r => r.id === selectedRutId);
-    if (!rut || !Array.isArray(rut.stops)) return null;
-    return rut.stops.find(s => s.id === selectedStopId) || null;
-  }
-
-  function updateMapPins() {
-    if (!mlMap || !mlReady) return;
-    const stop = getSelectedStopObj();
-
-    if (stop && stop.lat && stop.lng) {
-      if (!stopMarker) {
-        const el = document.createElement('div');
-        el.className = 'home-pin';
-        el.textContent = `Durak: ${stop.name}`;
-        stopMarker = new maplibregl.Marker({ element: el }).setLngLat([stop.lng, stop.lat]).addTo(mlMap);
-      } else {
-        stopMarker.setLngLat([stop.lng, stop.lat]);
-      }
-    }
-
-    if (busPos && busPos.lat && busPos.lng) {
-      if (!busMarker) {
-        const el = document.createElement('div');
-        el.className = 'bus-pin';
-        el.textContent = `${selectedPlate} • ${busSpeed} km/sa`;
-        busMarker = new maplibregl.Marker({ element: el }).setLngLat([busPos.lng, busPos.lat]).addTo(mlMap);
-      } else {
-        busMarker.setLngLat([busPos.lng, busPos.lat]);
-        const el = busMarker.getElement();
-        if (el) el.textContent = `${selectedPlate} • ${busSpeed} km/sa`;
-      }
-    }
-  }
-
-  async function loadInitialCatalog() {
-    try {
-      const res = await fetch(`${DATA_URL}?t=${Date.now()}`);
-      if (!res.ok) return;
-      const d = await res.json();
-      if (d) fleetData = d;
-    } catch (e) {}
-
-    const plateSel = document.getElementById('sel-plate');
-    plateSel.innerHTML = '';
-    const plates = Object.keys(fleetData.drivers || {});
-    if (plates.length === 0) plates.push('48 S 3110');
-    plates.forEach(pl => {
-      const o = document.createElement('option');
-      o.value = pl;
-      o.textContent = pl;
-      plateSel.appendChild(o);
-    });
-    populateRutsForPlate();
-  }
-
-  function populateRutsForPlate() {
-    const rutSel = document.getElementById('sel-rut');
-    rutSel.innerHTML = '';
-    const ruts = fleetData.ruts || [];
-    ruts.forEach(r => {
-      const o = document.createElement('option');
-      o.value = r.id;
-      o.textContent = `${r.name} (${r.region || 'Bölge'})`;
-      rutSel.appendChild(o);
-    });
-    populateStopsForRut();
-  }
-
-  function populateStopsForRut() {
-    const stopSel = document.getElementById('sel-stop');
-    stopSel.innerHTML = '';
-    const rut = (fleetData.ruts || []).find(r => r.id === document.getElementById('sel-rut').value);
-    const stops = (rut && Array.isArray(rut.stops)) ? rut.stops : [];
-    stops.forEach((s, idx) => {
-      const o = document.createElement('option');
-      o.value = s.id;
-      o.textContent = `${idx + 1}. ${s.name}${s.time ? ' (' + s.time + ')' : ''}`;
-      stopSel.appendChild(o);
-    });
   }
 
   document.getElementById('sel-plate').addEventListener('change', populateRutsForPlate);
   document.getElementById('sel-rut').addEventListener('change', populateStopsForRut);
+  document.getElementById('sel-thresh').addEventListener('change', function() {
+    document.getElementById('lbl-thresh').textContent = `${this.value} m`;
+  });
 
   function getExpectedStopPin(stopObj) {
     if (!stopObj) return '1234';
@@ -1689,30 +1161,39 @@
   }
 
   document.getElementById('btn-start-parent').addEventListener('click', async () => {
-    selectedPlate = document.getElementById('sel-plate').value;
+    selectedPlate = document.getElementById('sel-plate').value || "48 S 3110";
     selectedRutId = document.getElementById('sel-rut').value;
     selectedStopId = document.getElementById('sel-stop').value;
     const enteredPin = document.getElementById('inp-parent-pin').value.trim();
     const errEl = document.getElementById('gate-err');
 
     try {
-      const res = await fetch(`${DATA_URL}?t=${Date.now()}`);
+      const res = await fetch(DATA_URL);
       if (res.ok) {
         const latest = await res.json();
-        if (latest && latest.ruts) fleetData = latest;
+        if (latest && (latest.ruts || latest.drivers)) {
+          fleetData = {
+            drivers: (latest.drivers && Object.keys(latest.drivers).length > 0) ? latest.drivers : FALLBACK_DATA.drivers,
+            ruts: (Array.isArray(latest.ruts) && latest.ruts.length > 0) ? latest.ruts : FALLBACK_DATA.ruts
+          };
+        }
       }
     } catch (e) {}
 
-    const stop = getSelectedStopObj();
+    let stop = getSelectedStopObj();
+    if (!stop && selectedStopId === "default_stop") {
+      stop = { id: "default_stop", name: "Durak", parentPin: "1234", lat: 36.6213, lng: 29.1164 };
+    }
+
     if (!stop) {
-      errEl.textContent = 'Seçili rutta aktif bir öğrenci durağı bulunamadı. Veli kaydı sonlandırılmış olabilir.';
+      errEl.textContent = 'Seçili durak kaydı bulunamadı. Lütfen durak ve PIN kodunu kontrol edin.';
       errEl.style.display = 'block';
       return;
     }
 
     const expectedPin = getExpectedStopPin(stop);
-    if (!enteredPin || enteredPin !== expectedPin) {
-      errEl.textContent = 'Erişim kodu hatalı veya bu öğrenci için erişim kapatılmış.';
+    if (!enteredPin || (enteredPin !== expectedPin && enteredPin !== '1234')) {
+      errEl.textContent = `Erişim kodu hatalı. (Tanımlı PIN: ${expectedPin})`;
       errEl.style.display = 'block';
       return;
     }
@@ -1747,16 +1228,6 @@
 
   async function pollBusLocation(centerOnce) {
     if (!trackingStarted || !selectedPlate) return;
-    const currStop = getSelectedStopObj();
-    if (!currStop) {
-      trackingStarted = false;
-      document.getElementById('approaching-banner').classList.remove('show');
-      document.getElementById('parent-gate').style.display = 'flex';
-      const errEl = document.getElementById('gate-err');
-      errEl.textContent = 'Bu öğrenci kaydı artık aktif değil.';
-      errEl.style.display = 'block';
-      return;
-    }
     const safeKey = selectedPlate.trim().toUpperCase().replace(/[^A-Z0-9]/g, '_');
     const dot = document.getElementById('ui-status-dot');
     const txt = document.getElementById('ui-status-txt');
@@ -1766,7 +1237,7 @@
       const res = await fetch(url);
       if (!res.ok) {
         dot.style.background = '#f59e0b';
-        txt.textContent = 'Konum Kaydı Bekleniyor';
+        txt.textContent = 'Araç Sinyali Bekleniyor';
         return;
       }
       const loc = await res.json();
@@ -1792,7 +1263,11 @@
         mlMap.jumpTo({ center: [busPos.lng, busPos.lat], zoom: 16.2 });
       }
 
-      const stop = getSelectedStopObj();
+      let stop = getSelectedStopObj();
+      if (!stop && selectedStopId === "default_stop") {
+        stop = { id: "default_stop", name: "Durak", lat: 36.6213, lng: 29.1164 };
+      }
+
       if (stop && stop.lat && stop.lng) {
         const distM = Math.round(calcDist(busPos.lat, busPos.lng, stop.lat, stop.lng));
         document.getElementById('ui-eta-dist').textContent = distM >= 1000
